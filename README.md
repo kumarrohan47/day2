@@ -66,6 +66,25 @@ npm run start:dev --workspace @lending/api
 
 API docs at `http://localhost:3000/api/docs`. Probes: `/healthz`, `/readyz`.
 
+### Web frontend
+
+With the API running on port 3000:
+
+```bash
+cp apps/web/.env.example apps/web/.env.local   # optional; see the note below
+npm run dev --workspace @lending/web           # http://localhost:3001
+```
+
+In local development leave `NEXT_PUBLIC_API_BASE_URL` unset (or remove
+`.env.local` entirely): the dev server proxies same-origin `/api/v1/*` requests
+to the API, which avoids browser CORS restrictions. Set the variable only when
+the API is reachable cross-origin and CORS is enabled there. Never commit a
+`.env` file.
+
+The frontend covers only the implemented journey: OTP sign-in, per-purpose
+consent, KYC (PAN + offline Aadhaar) and product quotes. Quotes display the
+server-computed figures verbatim and name the lender of record.
+
 ```bash
 npm run lint
 npm run typecheck
@@ -82,6 +101,8 @@ grievance contacts and pricing must come from an executed lender agreement.
 packages/money      exact money, amortization, APR, allocation (no framework deps)
 apps/api            NestJS modular monolith: auth, consent, common platform services
 apps/api/prisma     schema, migrations, development seed
+apps/web            Next.js customer frontend for the implemented journey only
+                    (OTP auth, consent, KYC, product quotes)
 ```
 
 ## Open compliance dependencies
