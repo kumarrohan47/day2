@@ -11,7 +11,7 @@
   "scripts": {
     "build": "npm run build --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
-    "lint": "eslint \"{apps,packages}/**/src/**/*.ts\" \"apps/api/test/**/*.ts\" \"apps/api/prisma/*.ts\"",
+    "lint": "eslint \"{apps,packages}/**/src/**/*.{ts,tsx}\" \"apps/api/test/**/*.ts\" \"apps/api/prisma/*.ts\"",
     "typecheck": "npm run typecheck --workspaces --if-present"
   },
   "devDependencies": {

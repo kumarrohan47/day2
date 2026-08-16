@@ -15,6 +15,7 @@ not a lender. Nothing here is production ready: see
 | Granular consent capture and withdrawal | implemented, e2e tested |
 | Product listing and server-computed quote (EMI, fees, tax, APR, full schedule) | implemented, e2e tested |
 | KYC provider abstraction (PAN + offline-Aadhaar OTP) with mock provider, encrypted documents, duplicate-document detection | implemented, e2e tested |
+| `apps/web` — customer web frontend for the implemented endpoints (OTP login, consents, KYC, products/quote) | implemented |
 | Credit bureau, risk/fraud decisioning, binding offers/KFS, e-sign, ledger, disbursement, repayments, support, admin, mobile app | **not implemented** |
 
 ## Design principles enforced in code
@@ -82,7 +83,23 @@ grievance contacts and pricing must come from an executed lender agreement.
 packages/money      exact money, amortization, APR, allocation (no framework deps)
 apps/api            NestJS modular monolith: auth, consent, common platform services
 apps/api/prisma     schema, migrations, development seed
+apps/web            Next.js (App Router) customer frontend for the implemented endpoints
 ```
+
+### Running the web frontend locally
+
+The frontend only calls endpoints the API already implements (OTP auth,
+consents, KYC, product listing and server-computed quotes). Pricing figures are
+displayed exactly as returned by the server; the client computes nothing.
+
+```bash
+cp apps/web/.env.example apps/web/.env.local   # NEXT_PUBLIC_API_BASE_URL=http://localhost:3000
+npm run dev --workspace @lending/web           # serves on http://localhost:3001
+```
+
+Start the API first (see above). The client appends `/api/v1` to
+`NEXT_PUBLIC_API_BASE_URL` itself. Like everything else here, the frontend is a
+development scaffold and nothing about it is production ready.
 
 ## Open compliance dependencies
 
